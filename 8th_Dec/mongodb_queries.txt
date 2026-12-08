@@ -1,0 +1,864 @@
+-----------------------------------------------
+use ShoppingDB
+switched to db ShoppingDB
+-----------------------------------------------
+db.createCollection("products")
+{ ok: 1 }
+-----------------------------------------------
+db.products.insertMany([
+    {
+        productId: 101,
+        name: "Laptop",
+        category: "Electronics",
+        price: 65000,
+        stock: 15,
+        brand: "Dell",
+        features: ["SSD", "WiFi", "Bluetooth"]
+    },
+    {
+        productId: 102,
+        name: "Smartphone",
+        category: "Electronics",
+        price: 25000,
+        stock: 30,
+        brand: "Samsung",
+        features: ["5G", "Bluetooth", "Touchscreen"]
+    },
+    {
+        productId: 103,
+        name: "Headphones",
+        category: "Electronics",
+        price: 2500,
+        stock: 50,
+        brand: "Sony",
+        features: ["Wireless", "Bluetooth"]
+    },
+    {
+        productId: 104,
+        name: "Office Chair",
+        category: "Furniture",
+        price: 8500,
+        stock: 20,
+        brand: "Featherlite",
+        features: ["Adjustable", "Ergonomic"]
+    },
+    {
+        productId: 105,
+        name: "Study Table",
+        category: "Furniture",
+        price: 12000,
+        stock: 10,
+        brand: "IKEA",
+        features: ["Wooden", "Storage"]
+    },
+    {
+        productId: 106,
+        name: "Running Shoes",
+        category: "Sports",
+        price: 4500,
+        stock: 40,
+        brand: "Nike",
+        features: ["Lightweight", "Waterproof"]
+    },
+    {
+        productId: 107,
+        name: "Cricket Bat",
+        category: "Sports",
+        price: 3500,
+        stock: 25,
+        brand: "MRF",
+        features: ["Wooden", "Lightweight"]
+    },
+    {
+        productId: 108,
+        name: "Smart Watch",
+        category: "Electronics",
+        price: 8000,
+        stock: 35,
+        brand: "Samsung",
+        features: ["Bluetooth", "Waterproof", "Touchscreen"]
+    },
+    {
+        productId: 109,
+        name: "Backpack",
+        category: "Accessories",
+        price: 1800,
+        stock: 60,
+        brand: "Puma",
+        features: ["Waterproof", "Lightweight"]
+    },
+    {
+        productId: 110,
+        name: "Sunglasses",
+        category: "Accessories",
+        price: 3000,
+        stock: 45,
+        brand: "Ray-Ban",
+        features: ["UV Protection", "Lightweight"]
+    }
+])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b17e42407add871e8f1794a'),
+    '1': ObjectId('6b17e42407add871e8f1794b'),
+    '2': ObjectId('6b17e42407add871e8f1794c'),
+    '3': ObjectId('6b17e42407add871e8f1794d'),
+    '4': ObjectId('6b17e42407add871e8f1794e'),
+    '5': ObjectId('6b17e42407add871e8f1794f'),
+    '6': ObjectId('6b17e42407add871e8f17950'),
+    '7': ObjectId('6b17e42407add871e8f17951'),
+    '8': ObjectId('6b17e42407add871e8f17952'),
+    '9': ObjectId('6b17e42407add871e8f17953')
+  }
+}
+-----------------------------------------------
+db.products.insertOne({
+  productId: 111,
+  name: "Gaming Mouse",
+  category: "Electronics",
+  price: 2200,
+  stock: 40,
+  brand: "Logitech",
+  features: ["Wireless", "RGB", "Ergonomic"]
+});
+{
+  acknowledged: true,
+  insertedId: ObjectId('6b17e4a107add871e8f17954')
+}
+-----------------------------------------------
+db.products.find();
+{
+  _id: ObjectId('6b17e42407add871e8f1794a'),
+  productId: 101,
+  name: 'Laptop',
+  category: 'Electronics',
+  price: 65000,
+  stock: 15,
+  brand: 'Dell',
+  features: [
+    'SSD',
+    'WiFi',
+    'Bluetooth'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794b'),
+  productId: 102,
+  name: 'Smartphone',
+  category: 'Electronics',
+  price: 25000,
+  stock: 30,
+  brand: 'Samsung',
+  features: [
+    '5G',
+    'Bluetooth',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794c'),
+  productId: 103,
+  name: 'Headphones',
+  category: 'Electronics',
+  price: 2500,
+  stock: 50,
+  brand: 'Sony',
+  features: [
+    'Wireless',
+    'Bluetooth'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794d'),
+  productId: 104,
+  name: 'Office Chair',
+  category: 'Furniture',
+  price: 8500,
+  stock: 20,
+  brand: 'Featherlite',
+  features: [
+    'Adjustable',
+    'Ergonomic'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794e'),
+  productId: 105,
+  name: 'Study Table',
+  category: 'Furniture',
+  price: 12000,
+  stock: 10,
+  brand: 'IKEA',
+  features: [
+    'Wooden',
+    'Storage'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794f'),
+  productId: 106,
+  name: 'Running Shoes',
+  category: 'Sports',
+  price: 4500,
+  stock: 40,
+  brand: 'Nike',
+  features: [
+    'Lightweight',
+    'Waterproof'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17950'),
+  productId: 107,
+  name: 'Cricket Bat',
+  category: 'Sports',
+  price: 3500,
+  stock: 25,
+  brand: 'MRF',
+  features: [
+    'Wooden',
+    'Lightweight'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17951'),
+  productId: 108,
+  name: 'Smart Watch',
+  category: 'Electronics',
+  price: 8000,
+  stock: 35,
+  brand: 'Samsung',
+  features: [
+    'Bluetooth',
+    'Waterproof',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17952'),
+  productId: 109,
+  name: 'Backpack',
+  category: 'Accessories',
+  price: 1800,
+  stock: 60,
+  brand: 'Puma',
+  features: [
+    'Waterproof',
+    'Lightweight'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17953'),
+  productId: 110,
+  name: 'Sunglasses',
+  category: 'Accessories',
+  price: 3000,
+  stock: 45,
+  brand: 'Ray-Ban',
+  features: [
+    'UV Protection',
+    'Lightweight'
+  ]
+}
+{
+  _id: ObjectId('6b17e4a107add871e8f17954'),
+  productId: 111,
+  name: 'Gaming Mouse',
+  category: 'Electronics',
+  price: 2200,
+  stock: 40,
+  brand: 'Logitech',
+  features: [
+    'Wireless',
+    'RGB',
+    'Ergonomic'
+  ]
+}
+-----------------------------------------------
+db.products.find({ productId: 105 });
+{
+  _id: ObjectId('6b17e42407add871e8f1794e'),
+  productId: 105,
+  name: 'Study Table',
+  category: 'Furniture',
+  price: 12000,
+  stock: 10,
+  brand: 'IKEA',
+  features: [
+    'Wooden',
+    'Storage'
+  ]
+}
+-----------------------------------------------
+db.products.find({ productId: 105 });
+{
+  _id: ObjectId('6b17e42407add871e8f1794e'),
+  productId: 105,
+  name: 'Study Table',
+  category: 'Furniture',
+  price: 12000,
+  stock: 10,
+  brand: 'IKEA',
+  features: [
+    'Wooden',
+    'Storage'
+  ]
+}
+-----------------------------------------------
+db.products.find({ category: "Electronics" });
+{
+  _id: ObjectId('6b17e42407add871e8f1794a'),
+  productId: 101,
+  name: 'Laptop',
+  category: 'Electronics',
+  price: 65000,
+  stock: 15,
+  brand: 'Dell',
+  features: [
+    'SSD',
+    'WiFi',
+    'Bluetooth'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794b'),
+  productId: 102,
+  name: 'Smartphone',
+  category: 'Electronics',
+  price: 25000,
+  stock: 30,
+  brand: 'Samsung',
+  features: [
+    '5G',
+    'Bluetooth',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794c'),
+  productId: 103,
+  name: 'Headphones',
+  category: 'Electronics',
+  price: 2500,
+  stock: 50,
+  brand: 'Sony',
+  features: [
+    'Wireless',
+    'Bluetooth'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17951'),
+  productId: 108,
+  name: 'Smart Watch',
+  category: 'Electronics',
+  price: 8000,
+  stock: 35,
+  brand: 'Samsung',
+  features: [
+    'Bluetooth',
+    'Waterproof',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e4a107add871e8f17954'),
+  productId: 111,
+  name: 'Gaming Mouse',
+  category: 'Electronics',
+  price: 2200,
+  stock: 40,
+  brand: 'Logitech',
+  features: [
+    'Wireless',
+    'RGB',
+    'Ergonomic'
+  ]
+}
+-----------------------------------------------
+db.products.find({ price: { $gt: 10000 } });
+{
+  _id: ObjectId('6b17e42407add871e8f1794a'),
+  productId: 101,
+  name: 'Laptop',
+  category: 'Electronics',
+  price: 65000,
+  stock: 15,
+  brand: 'Dell',
+  features: [
+    'SSD',
+    'WiFi',
+    'Bluetooth'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794b'),
+  productId: 102,
+  name: 'Smartphone',
+  category: 'Electronics',
+  price: 25000,
+  stock: 30,
+  brand: 'Samsung',
+  features: [
+    '5G',
+    'Bluetooth',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794e'),
+  productId: 105,
+  name: 'Study Table',
+  category: 'Furniture',
+  price: 12000,
+  stock: 10,
+  brand: 'IKEA',
+  features: [
+    'Wooden',
+    'Storage'
+  ]
+}
+-----------------------------------------------
+db.products.find({ price: { $gte: 3000, $lte: 15000 } });
+{
+  _id: ObjectId('6b17e42407add871e8f1794d'),
+  productId: 104,
+  name: 'Office Chair',
+  category: 'Furniture',
+  price: 8500,
+  stock: 20,
+  brand: 'Featherlite',
+  features: [
+    'Adjustable',
+    'Ergonomic'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794e'),
+  productId: 105,
+  name: 'Study Table',
+  category: 'Furniture',
+  price: 12000,
+  stock: 10,
+  brand: 'IKEA',
+  features: [
+    'Wooden',
+    'Storage'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794f'),
+  productId: 106,
+  name: 'Running Shoes',
+  category: 'Sports',
+  price: 4500,
+  stock: 40,
+  brand: 'Nike',
+  features: [
+    'Lightweight',
+    'Waterproof'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17950'),
+  productId: 107,
+  name: 'Cricket Bat',
+  category: 'Sports',
+  price: 3500,
+  stock: 25,
+  brand: 'MRF',
+  features: [
+    'Wooden',
+    'Lightweight'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17951'),
+  productId: 108,
+  name: 'Smart Watch',
+  category: 'Electronics',
+  price: 8000,
+  stock: 35,
+  brand: 'Samsung',
+  features: [
+    'Bluetooth',
+    'Waterproof',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17953'),
+  productId: 110,
+  name: 'Sunglasses',
+  category: 'Accessories',
+  price: 3000,
+  stock: 45,
+  brand: 'Ray-Ban',
+  features: [
+    'UV Protection',
+    'Lightweight'
+  ]
+}
+-----------------------------------------------
+db.products.find({
+  category: "Electronics",
+  stock: { $gt: 20 }
+});
+{
+  _id: ObjectId('6b17e42407add871e8f1794b'),
+  productId: 102,
+  name: 'Smartphone',
+  category: 'Electronics',
+  price: 25000,
+  stock: 30,
+  brand: 'Samsung',
+  features: [
+    '5G',
+    'Bluetooth',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794c'),
+  productId: 103,
+  name: 'Headphones',
+  category: 'Electronics',
+  price: 2500,
+  stock: 50,
+  brand: 'Sony',
+  features: [
+    'Wireless',
+    'Bluetooth'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17951'),
+  productId: 108,
+  name: 'Smart Watch',
+  category: 'Electronics',
+  price: 8000,
+  stock: 35,
+  brand: 'Samsung',
+  features: [
+    'Bluetooth',
+    'Waterproof',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e4a107add871e8f17954'),
+  productId: 111,
+  name: 'Gaming Mouse',
+  category: 'Electronics',
+  price: 2200,
+  stock: 40,
+  brand: 'Logitech',
+  features: [
+    'Wireless',
+    'RGB',
+    'Ergonomic'
+  ]
+}
+-----------------------------------------------
+db.products.find({
+  category: { $in: ["Sports", "Furniture"] }
+});
+{
+  _id: ObjectId('6b17e42407add871e8f1794d'),
+  productId: 104,
+  name: 'Office Chair',
+  category: 'Furniture',
+  price: 8500,
+  stock: 20,
+  brand: 'Featherlite',
+  features: [
+    'Adjustable',
+    'Ergonomic'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794e'),
+  productId: 105,
+  name: 'Study Table',
+  category: 'Furniture',
+  price: 12000,
+  stock: 10,
+  brand: 'IKEA',
+  features: [
+    'Wooden',
+    'Storage'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794f'),
+  productId: 106,
+  name: 'Running Shoes',
+  category: 'Sports',
+  price: 4500,
+  stock: 40,
+  brand: 'Nike',
+  features: [
+    'Lightweight',
+    'Waterproof'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17950'),
+  productId: 107,
+  name: 'Cricket Bat',
+  category: 'Sports',
+  price: 3500,
+  stock: 25,
+  brand: 'MRF',
+  features: [
+    'Wooden',
+    'Lightweight'
+  ]
+}
+-----------------------------------------------
+db.products.find({ features: "Bluetooth" });
+{
+  _id: ObjectId('6b17e42407add871e8f1794a'),
+  productId: 101,
+  name: 'Laptop',
+  category: 'Electronics',
+  price: 65000,
+  stock: 15,
+  brand: 'Dell',
+  features: [
+    'SSD',
+    'WiFi',
+    'Bluetooth'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794b'),
+  productId: 102,
+  name: 'Smartphone',
+  category: 'Electronics',
+  price: 25000,
+  stock: 30,
+  brand: 'Samsung',
+  features: [
+    '5G',
+    'Bluetooth',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794c'),
+  productId: 103,
+  name: 'Headphones',
+  category: 'Electronics',
+  price: 2500,
+  stock: 50,
+  brand: 'Sony',
+  features: [
+    'Wireless',
+    'Bluetooth'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f17951'),
+  productId: 108,
+  name: 'Smart Watch',
+  category: 'Electronics',
+  price: 8000,
+  stock: 35,
+  brand: 'Samsung',
+  features: [
+    'Bluetooth',
+    'Waterproof',
+    'Touchscreen'
+  ]
+}
+-----------------------------------------------
+db.products.find(
+  {},
+  { _id: 0, name: 1, brand: 1, price: 1 }
+);
+{
+  name: 'Laptop',
+  price: 65000,
+  brand: 'Dell'
+}
+{
+  name: 'Smartphone',
+  price: 25000,
+  brand: 'Samsung'
+}
+{
+  name: 'Headphones',
+  price: 2500,
+  brand: 'Sony'
+}
+{
+  name: 'Office Chair',
+  price: 8500,
+  brand: 'Featherlite'
+}
+{
+  name: 'Study Table',
+  price: 12000,
+  brand: 'IKEA'
+}
+{
+  name: 'Running Shoes',
+  price: 4500,
+  brand: 'Nike'
+}
+{
+  name: 'Cricket Bat',
+  price: 3500,
+  brand: 'MRF'
+}
+{
+  name: 'Smart Watch',
+  price: 8000,
+  brand: 'Samsung'
+}
+{
+  name: 'Backpack',
+  price: 1800,
+  brand: 'Puma'
+}
+{
+  name: 'Sunglasses',
+  price: 3000,
+  brand: 'Ray-Ban'
+}
+{
+  name: 'Gaming Mouse',
+  price: 2200,
+  brand: 'Logitech'
+}
+-----------------------------------------------
+db.products.find().sort({ price: -1 }).limit(3);
+{
+  _id: ObjectId('6b17e42407add871e8f1794a'),
+  productId: 101,
+  name: 'Laptop',
+  category: 'Electronics',
+  price: 65000,
+  stock: 15,
+  brand: 'Dell',
+  features: [
+    'SSD',
+    'WiFi',
+    'Bluetooth'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794b'),
+  productId: 102,
+  name: 'Smartphone',
+  category: 'Electronics',
+  price: 25000,
+  stock: 30,
+  brand: 'Samsung',
+  features: [
+    '5G',
+    'Bluetooth',
+    'Touchscreen'
+  ]
+}
+{
+  _id: ObjectId('6b17e42407add871e8f1794e'),
+  productId: 105,
+  name: 'Study Table',
+  category: 'Furniture',
+  price: 12000,
+  stock: 10,
+  brand: 'IKEA',
+  features: [
+    'Wooden',
+    'Storage'
+  ]
+}
+-----------------------------------------------
+db.products.countDocuments({ category: "Electronics" });
+5
+db.products.updateOne(
+  { name: "Laptop" },
+  { $set: { price: 60000 } }
+);
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+-----------------------------------------------
+db.products.updateOne(
+  { name: "Smartphone" },
+  { $inc: { stock: 10 } }
+);
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+-----------------------------------------------
+db.products.updateMany(
+  { category: "Furniture" },
+  { $mul: { price: 1.15 } }
+);
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 2,
+  modifiedCount: 2,
+  upsertedCount: 0
+}
+-----------------------------------------------
+db.products.updateMany(
+  { category: "Electronics" },
+  { $set: { warranty: "2 Years" } }
+);
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 5,
+  modifiedCount: 5,
+  upsertedCount: 0
+}
+-----------------------------------------------
+db.products.updateOne(
+  { name: "Headphones" },
+  { $addToSet: { features: "Noise Cancellation" } }
+);
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+-----------------------------------------------
+db.products.updateOne(
+  { name: "Study Table" },
+  { $pull: { features: "Storage" } }
+);
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+-----------------------------------------------
+db.products.deleteOne({ productId: 110 });
+{
+  acknowledged: true,
+  deletedCount: 1
+}
+-----------------------------------------------
+db.products.deleteMany({ category: "Sports" });
+{
+  acknowledged: true,
+  deletedCount: 2
+}

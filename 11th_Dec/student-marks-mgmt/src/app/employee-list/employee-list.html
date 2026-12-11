@@ -1,0 +1,147 @@
+<section class="employee-directory" aria-labelledby="employee-heading">
+  <h2 id="employee-heading">Employee Directory</h2>
+
+  <div class="toolbar">
+    <button type="button" class="button button-primary" (click)="toggleEmployees()">
+      {{ showEmployees ? 'Hide Employees' : 'Show Employees' }}
+    </button>
+    <button
+      type="button"
+      class="button"
+      (click)="clearEmployees()"
+      [disabled]="employees.length === 0"
+    >
+      Clear Employees
+    </button>
+  </div>
+
+  <hr />
+
+  @if (showEmployees) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">S.No.</th>
+            <th scope="col">ID</th>
+            <th scope="col">Name</th>
+            <th scope="col">Department</th>
+            <th scope="col">Salary</th>
+            <th scope="col">Category</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (emp of employees; track emp.id) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <td>{{ emp.id }}</td>
+              <td>{{ emp.name }}</td>
+              <td>{{ emp.department }}</td>
+              <td>{{ emp.salary }}</td>
+
+              <td>
+                @if (emp.salary >= 75000) {
+                  Senior
+                } @else if (emp.salary >= 50000) {
+                  Mid-Level
+                } @else {
+                  Junior
+                }
+              </td>
+
+              <td>
+                <button
+                  type="button"
+                  class="button button-danger"
+                  [attr.aria-label]="'Delete ' + emp.name"
+                  (click)="deleteEmployee(emp.id)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-state">No employees available</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="hidden-message">Employee list is hidden.</p>
+  }
+
+  <hr />
+
+  <section class="department-section" aria-labelledby="department-heading">
+    <h2 id="department-heading">Department Information</h2>
+
+    <div class="department-buttons" aria-label="Select a department">
+      <button
+        type="button"
+        class="button"
+        [class.selected]="selectedDepartment === 'IT'"
+        (click)="changeDepartment('IT')"
+      >
+        IT
+      </button>
+      <button
+        type="button"
+        class="button"
+        [class.selected]="selectedDepartment === 'HR'"
+        (click)="changeDepartment('HR')"
+      >
+        HR
+      </button>
+      <button
+        type="button"
+        class="button"
+        [class.selected]="selectedDepartment === 'Finance'"
+        (click)="changeDepartment('Finance')"
+      >
+        Finance
+      </button>
+      <button
+        type="button"
+        class="button"
+        [class.selected]="selectedDepartment === 'Sales'"
+        (click)="changeDepartment('Sales')"
+      >
+        Sales
+      </button>
+      <button
+        type="button"
+        class="button"
+        [class.selected]="selectedDepartment === 'Other'"
+        (click)="changeDepartment('Other')"
+      >
+        Other
+      </button>
+    </div>
+
+    @switch (selectedDepartment) {
+      @case ('IT') {
+        <p>Information Technology Department</p>
+      }
+
+      @case ('HR') {
+        <p>Human Resources Department</p>
+      }
+
+      @case ('Finance') {
+        <p>Finance and Accounting Department</p>
+      }
+
+      @case ('Sales') {
+        <p>Sales and Marketing Department</p>
+      }
+
+      @case ('Other') {
+        <p>Other Department</p>
+      }
+    }
+  </section>
+</section>

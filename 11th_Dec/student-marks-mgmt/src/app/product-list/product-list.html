@@ -1,0 +1,117 @@
+<section class="product-list" aria-labelledby="product-heading">
+  <header class="list-header">
+    <h1 id="product-heading">Product List</h1>
+    <div class="toolbar">
+      <button type="button" class="button button-primary" (click)="toggleProducts()">
+        {{ showProducts ? 'Hide Products' : 'Show Products' }}
+      </button>
+      <button
+        type="button"
+        class="button"
+        (click)="clearProducts()"
+        [disabled]="products.length === 0"
+      >
+        Clear All Products
+      </button>
+    </div>
+  </header>
+
+  @if (showProducts) {
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">S.No.</th>
+            <th scope="col">ID</th>
+            <th scope="col">Product</th>
+            <th scope="col">Price</th>
+            <th scope="col">Stock</th>
+            <th scope="col">Availability</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (product of products; track product.id) {
+            <tr>
+              <td>{{ $index + 1 }}</td>
+              <td>{{ product.id }}</td>
+              <td class="product-name">{{ product.name }}</td>
+              <td>{{ product.price }}</td>
+              <td>{{ product.stock }}</td>
+              <td>
+                @if (product.stock > 5) {
+                  <span class="stock-status in-stock">In Stock</span>
+                } @else if (product.stock > 0) {
+                  <span class="stock-status low-stock">Low Stock</span>
+                } @else {
+                  <span class="stock-status out-of-stock">Out of Stock</span>
+                }
+              </td>
+              <td>
+                <button
+                  type="button"
+                  class="button button-danger"
+                  [attr.aria-label]="'Delete ' + product.name"
+                  (click)="deleteProduct(product.id)"
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="7" class="empty-state">No products available</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  } @else {
+    <p class="hidden-message">Product list is hidden.</p>
+  }
+
+  <section class="category-section" aria-labelledby="category-heading">
+    <h2 id="category-heading">Category Information</h2>
+    <div class="category-buttons" aria-label="Select a product category">
+      <button
+        type="button"
+        class="button"
+        [class.selected]="selectedCategory === 'Electronics'"
+        [attr.aria-pressed]="selectedCategory === 'Electronics'"
+        (click)="selectCategory('Electronics')"
+      >
+        Electronics
+      </button>
+      <button
+        type="button"
+        class="button"
+        [class.selected]="selectedCategory === 'Accessories'"
+        [attr.aria-pressed]="selectedCategory === 'Accessories'"
+        (click)="selectCategory('Accessories')"
+      >
+        Accessories
+      </button>
+      <button
+        type="button"
+        class="button"
+        [class.selected]="selectedCategory === 'Furniture'"
+        [attr.aria-pressed]="selectedCategory === 'Furniture'"
+        (click)="selectCategory('Furniture')"
+      >
+        Furniture
+      </button>
+    </div>
+
+    @switch (selectedCategory) {
+      @case ('Electronics') {
+        <p>Electronics include devices such as laptops, smartphones, and monitors.</p>
+      }
+      @case ('Accessories') {
+        <p>Accessories include useful add-ons such as keyboards and mice.</p>
+      }
+      @case ('Furniture') {
+        <p>Furniture includes desks, chairs, and other office furnishings.</p>
+      }
+    }
+  </section>
+</section>

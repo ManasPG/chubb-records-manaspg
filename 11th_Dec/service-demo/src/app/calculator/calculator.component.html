@@ -1,0 +1,15 @@
+<main class="calculator">
+  <h1>Calculator</h1>
+  <p>Numbers: <strong>{{ firstNumber }}</strong> and <strong>{{ secondNumber }}</strong></p>
+
+  <div class="operations" aria-label="Calculator operations">
+    <button type="button" (click)="add()">Add</button>
+    <button type="button" (click)="subtract()">Subtract</button>
+    <button type="button" (click)="multiply()">Multiply</button>
+    <button type="button" (click)="divide()">Divide</button>
+  </div>
+
+  <p class="result" aria-live="polite">
+    Result: @if (result !== null) { <strong>{{ result }}</strong> } @else { Select an operation. }
+  </p>
+</main>

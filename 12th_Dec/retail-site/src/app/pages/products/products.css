@@ -1,0 +1,13 @@
+
+.products-page {
+  padding: 30px 40px;
+}
+
+.products-page h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.products-page p {
+  color: #666;
+}

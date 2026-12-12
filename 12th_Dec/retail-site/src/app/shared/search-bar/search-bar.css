@@ -1,0 +1,29 @@
+
+.search-container {
+  display: flex;
+  align-items: center;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  overflow: hidden;
+  background: white;
+}
+
+input {
+  border: none;
+  outline: none;
+  padding: 10px 15px;
+  width: 180px;
+  font-size: 14px;
+}
+
+button {
+  border: none;
+  padding: 10px 16px;
+  background: #232f3e;
+  color: white;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #37475a;
+}

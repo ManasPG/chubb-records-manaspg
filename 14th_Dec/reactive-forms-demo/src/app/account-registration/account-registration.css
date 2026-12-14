@@ -1,0 +1,79 @@
+.card {
+  max-width: 560px;
+  margin: 24px auto;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #f5f7fa;
+  font-family: Arial, sans-serif;
+}
+
+.card-header {
+  margin: 0;
+  padding: 16px;
+  background-color: #1e3a8a;
+  color: white;
+  font-size: 20px;
+}
+
+.card-body {
+  padding: 16px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  color: #555;
+}
+
+input {
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 6px;
+  padding: 10px 14px;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  font-size: 15px;
+}
+
+.btn-primary {
+  width: 100%;
+  margin-top: 16px;
+  padding: 12px;
+  background-color: #1e3a8a;
+  border: none;
+  border-radius: 20px;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.btn-primary:disabled {
+  background-color: #e5e5e5;
+  color: #888;
+  cursor: not-allowed;
+}
+
+.error {
+  margin: 4px 0 0;
+  font-size: 13px;
+  color: #dc3545;
+}
+
+.success {
+  font-weight: bold;
+  color: green;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.valid {
+  color: green;
+}
+
+.invalid {
+  color: #dc3545;
+}

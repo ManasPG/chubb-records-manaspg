@@ -1,0 +1,32 @@
+<section class="product-card" aria-label="Products">
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">ID</th>
+          <th scope="col">Product</th>
+          <th scope="col">Price</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (product of products; track product.id) {
+          <tr>
+            <td>{{ product.id }}</td>
+            <td>{{ product.name }}</td>
+            <td>{{ product.price | currency: 'INR' : 'symbol' : '1.0-0' }}</td>
+            <td>
+              <a
+                class="details-button"
+                [routerLink]="['/products', product.id]"
+                [attr.aria-label]="'View details for ' + product.name"
+              >
+                View Details
+              </a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

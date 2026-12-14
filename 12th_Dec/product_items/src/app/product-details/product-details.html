@@ -1,0 +1,23 @@
+<section class="details-card" aria-labelledby="details-title">
+  @if (product(); as selectedProduct) {
+    <h1 id="details-title">Product Details</h1>
+    <dl>
+      <div>
+        <dt>ID</dt>
+        <dd>{{ selectedProduct.id }}</dd>
+      </div>
+      <div>
+        <dt>Product</dt>
+        <dd>{{ selectedProduct.name }}</dd>
+      </div>
+      <div>
+        <dt>Price</dt>
+        <dd>{{ selectedProduct.price | currency: 'INR' : 'symbol' : '1.0-0' }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <h1 id="details-title">Product not found</h1>
+    <p>No product matches the ID in this URL.</p>
+  }
+  <a routerLink="/products">Back to Products</a>
+</section>

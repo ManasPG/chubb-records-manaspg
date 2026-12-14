@@ -1,0 +1,16 @@
+.page {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 24px;
+}
+
+router-outlet {
+  display: none;
+}
+
+@media (max-width: 560px) {
+  .page {
+    padding: 16px;
+  }
+}

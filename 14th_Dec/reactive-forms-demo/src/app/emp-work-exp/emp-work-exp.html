@@ -1,0 +1,87 @@
+<section class="work-experience">
+  <h2>Employee Work Experience</h2>
+  <form [formGroup]="employeeForm" (ngSubmit)="submitForm()" novalidate>
+    <div class="field">
+      <label for="employee-name">Employee Name</label>
+      <input id="employee-name" type="text" formControlName="name" />
+      @if (employeeForm.controls.name.touched && employeeForm.controls.name.invalid) {
+        <p class="error">Employee name is required.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="employee-email">Email</label>
+      <input id="employee-email" type="email" formControlName="email" />
+      @if (employeeForm.controls.email.touched && employeeForm.controls.email.invalid) {
+        <p class="error">Enter a valid email address.</p>
+      }
+    </div>
+
+    <div formArrayName="experiences">
+      @for (experience of experiences.controls; track experience; let i = $index) {
+        <div class="experience-card" [formGroupName]="i">
+          <div class="card-heading">
+            <h3>Experience {{ i + 1 }}</h3>
+            <button type="button" class="remove" (click)="removeExperience(i)"
+              [attr.aria-label]="'Remove experience ' + (i + 1)">Remove</button>
+          </div>
+
+          <div class="field">
+            <label [for]="'company-' + i">Company Name</label>
+            <input [id]="'company-' + i" type="text" formControlName="company" />
+            @if (experience.controls.company.touched && experience.controls.company.invalid) {
+              <p class="error">Company name is required.</p>
+            }
+          </div>
+          <div class="field">
+            <label [for]="'designation-' + i">Designation</label>
+            <input [id]="'designation-' + i" type="text" formControlName="designation" />
+            @if (experience.controls.designation.touched && experience.controls.designation.invalid) {
+              <p class="error">Designation is required.</p>
+            }
+          </div>
+          <div class="number-fields">
+            <div class="field">
+              <label [for]="'years-' + i">Years of Experience</label>
+              <input [id]="'years-' + i" type="number" min="0" step="any" formControlName="years" />
+              @if (experience.controls.years.touched && experience.controls.years.invalid) {
+                <p class="error">Enter a non-negative number of years.</p>
+              }
+            </div>
+            <div class="field">
+              <label [for]="'salary-' + i">Previous Salary</label>
+              <input [id]="'salary-' + i" type="number" min="0" step="any" formControlName="salary" />
+              @if (experience.controls.salary.touched && experience.controls.salary.invalid) {
+                <p class="error">Enter a non-negative salary.</p>
+              }
+            </div>
+          </div>
+        </div>
+      } @empty {
+        <p>No experience added.</p>
+      }
+    </div>
+    @if (attemptedSubmit && experiences.length === 0) {
+      <p class="error">Add at least one experience.</p>
+    }
+
+    <button class="add" type="button" (click)="addExperience()">+ Add Experience</button>
+    <div class="totals">
+      <p><span>Total Companies</span><strong>{{ experiences.length }}</strong></p>
+      <p><span>Total Experience</span><strong>{{ totalExperience }} Years</strong></p>
+    </div>
+    <button class="submit" type="submit">Submit</button>
+    @if (submittedData; as data) {
+      <div class="submitted" role="status">
+        <h3>Submitted details (local only)</h3>
+        <p>{{ data.name }} &mdash; {{ data.email }}</p>
+        <ul>
+          @for (experience of data.experiences; track $index) {
+            <li>{{ experience.company }} &mdash; {{ experience.designation }},
+              {{ experience.years }} years, previous salary {{ experience.salary }}</li>
+          }
+        </ul>
+      </div>
+    }
+  </form>
+</section>

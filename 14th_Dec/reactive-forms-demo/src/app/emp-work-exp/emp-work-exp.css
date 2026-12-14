@@ -1,0 +1,139 @@
+:host {
+  display: block;
+  max-width: 760px;
+  margin: 24px auto;
+  font-family: Arial, sans-serif;
+  color: #242a33;
+}
+
+.work-experience {
+  overflow: hidden;
+  border: 1px solid #e0e3e7;
+  border-radius: 6px;
+  background: #f7f8fa;
+}
+
+h2 {
+  margin: 0;
+  padding: 16px;
+  background: #243a80;
+  color: white;
+  font-size: 18px;
+}
+
+form {
+  padding: 16px;
+}
+
+.field {
+  min-width: 0;
+  margin-bottom: 12px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: #535b68;
+  font-size: 14px;
+}
+
+input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d5d9de;
+  border-radius: 4px;
+  background: white;
+  font: inherit;
+}
+
+.experience-card {
+  margin-bottom: 12px;
+  padding: 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: white;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+h3 {
+  margin: 0;
+  font-size: 15px;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+.remove {
+  padding: 4px;
+  border: 0;
+  background: transparent;
+  color: #c82f3d;
+}
+
+.number-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.add, .submit {
+  width: 100%;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.add {
+  border: 1px solid #d5d9de;
+  background: transparent;
+  color: #243a80;
+}
+
+.totals {
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 1px solid #e0e3e7;
+}
+
+.totals p {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.submit {
+  border: 1px solid #243a80;
+  background: #243a80;
+  color: white;
+}
+
+.error {
+  margin: 6px 0 0;
+  color: #b42318;
+  font-size: 13px;
+}
+
+.submitted {
+  margin-top: 16px;
+  padding: 12px;
+  border: 1px solid #dfe3e8;
+  border-radius: 6px;
+  background: white;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+  .number-fields {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}

@@ -1,0 +1,69 @@
+<section class="customer-card">
+  <h2>Customer Address Management</h2>
+
+  <form [formGroup]="customerForm" (ngSubmit)="submitForm()" novalidate>
+    <div class="field">
+      <label for="customer-name">Customer Name</label>
+      <input id="customer-name" type="text" formControlName="name" />
+      @if (customerForm.controls.name.touched && customerForm.controls.name.invalid) {
+        <p class="error">Customer name is required.</p>
+      }
+    </div>
+
+    <div class="field">
+      <label for="customer-mobile">Mobile Number</label>
+      <input id="customer-mobile" type="tel" formControlName="mobile" />
+      @if (customerForm.controls.mobile.touched && customerForm.controls.mobile.invalid) {
+        <p class="error">Mobile number is required.</p>
+      }
+    </div>
+
+    <div class="addresses" formArrayName="addresses">
+      <h3>Customer Addresses</h3>
+      @for (address of addresses.controls; track address; let i = $index) {
+        <div class="address-card">
+          <div class="address-heading">
+            <label [for]="'address-' + i">Address {{ i + 1 }}</label>
+            <button type="button" class="remove" (click)="removeAddress(i)">Remove</button>
+          </div>
+          <textarea [id]="'address-' + i" [formControlName]="i" rows="2"></textarea>
+          @if (address.touched && address.invalid) {
+            <p class="error">Address is required.</p>
+          }
+        </div>
+      } @empty {
+        <p>No addresses added.</p>
+      }
+    </div>
+
+    <div class="actions">
+      <button type="button" class="secondary" (click)="addAddress()" [disabled]="addresses.length >= maxAddresses">
+        + Add Address
+      </button>
+      <button type="button" class="remove" (click)="clearAddresses()">Clear All</button>
+    </div>
+    <p class="total">Total Addresses: {{ addresses.length }} / {{ maxAddresses }}</p>
+    @if (attemptedSubmit && addresses.length === 0) {
+      <p class="error">Add at least one address.</p>
+    }
+
+    <div class="actions form-actions">
+      <button type="submit" class="primary">Submit</button>
+      <button type="button" class="secondary" (click)="resetForm()">Reset</button>
+    </div>
+  </form>
+
+  @if (submittedCustomer; as customer) {
+    <div class="submitted" role="status">
+      <h3>Customer details submitted</h3>
+      <p><strong>Name:</strong> {{ customer.name }}</p>
+      <p><strong>Mobile:</strong> {{ customer.mobile }}</p>
+      <p><strong>Addresses:</strong></p>
+      <ul>
+        @for (address of customer.addresses; track $index) {
+          <li>{{ address }}</li>
+        }
+      </ul>
+    </div>
+  }
+</section>

@@ -1,0 +1,38 @@
+<main class="cart">
+  <h1>Shopping Cart</h1>
+
+  <section class="cart-count" aria-labelledby="cart-count-label">
+    <p id="cart-count-label">Current Cart Count</p>
+    <div class="count" aria-live="polite">{{ cartCount }}</div>
+    <div class="cart-actions">
+      <button type="button" class="remove" (click)="removeProduct()" [disabled]="cartCount === 0">
+        &minus; &nbsp;Remove
+      </button>
+      <button type="button" class="add" (click)="addProduct()">+ &nbsp;Add Product</button>
+    </div>
+  </section>
+
+  <div class="subscribers">
+    @for (subscriber of subscribers; track subscriber.id) {
+      <section class="subscriber">
+        <h2>Subscriber {{ subscriber.id }}</h2>
+        <p>{{ subscriber.subscription ? 'Subscribed' : 'Not subscribed' }}</p>
+        <div class="subscriber-value">{{ subscriber.value === null ? '—' : subscriber.value }}</div>
+        <button type="button" (click)="toggleSubscription(subscriber)"
+          [attr.aria-label]="(subscriber.subscription ? 'Unsubscribe' : 'Subscribe') + ' subscriber ' + subscriber.id">
+          {{ subscriber.subscription ? 'Unsubscribe' : 'Subscribe' }}
+        </button>
+      </section>
+    }
+  </div>
+
+  <section class="console" aria-label="Console output" aria-live="polite">
+    <p>Console output</p>
+    @for (line of output; track $index) {
+      <div>{{ line }}</div>
+    } @empty {
+      <div>No subscriber output yet.</div>
+    }
+  </section>
+  <button type="button" class="reset" (click)="reset()">Reset Demo</button>
+</main>

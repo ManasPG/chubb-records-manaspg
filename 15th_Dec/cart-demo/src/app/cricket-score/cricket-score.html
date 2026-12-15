@@ -1,0 +1,26 @@
+<main class="score-demo">
+  <section class="scoreboard">
+    <h1>Live Cricket Score</h1>
+    <p class="score" aria-live="polite">{{ score$ | async }}</p>
+    <p class="score-label">Total Runs</p>
+    <div class="run-buttons">
+      @for (runs of [1, 4, 6]; track runs) {
+        <button type="button" (click)="addRuns(runs)">+{{ runs }}</button>
+      }
+    </div>
+    <button class="reset" type="button" (click)="resetScore()">Reset Score</button>
+  </section>
+
+  <div class="subscribers">
+    @for (subscriber of subscribers; track subscriber.id) {
+      <section class="subscriber">
+        <h2>Subscriber {{ subscriber.id }}</h2>
+        <p class="subscriber-score" aria-live="polite">{{ subscriber.score() ?? '—' }}</p>
+        <button type="button" (click)="subscribe(subscriber)" [disabled]="!!subscriber.subscription"
+          [attr.aria-label]="'Subscribe subscriber ' + subscriber.id">
+          {{ subscriber.subscription ? 'Subscribed' : 'Subscribe' }}
+        </button>
+      </section>
+    }
+  </div>
+</main>

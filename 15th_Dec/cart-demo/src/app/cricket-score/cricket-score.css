@@ -1,0 +1,99 @@
+:host {
+  display: block;
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 0 16px;
+  font-family: Arial, sans-serif;
+}
+
+.score-demo {
+  padding: 16px;
+  border: 1px solid #e6e9e7;
+  border-radius: 16px;
+  background: white;
+  text-align: center;
+}
+
+.scoreboard {
+  padding: 20px;
+  border-radius: 12px;
+  background: #193e2b;
+  color: white;
+}
+
+h1 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.score {
+  margin: 24px 0 8px;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.score-label {
+  margin: 0 0 12px;
+  color: #d3ddd6;
+  font-size: 14px;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #dfe5e1;
+  border-radius: 20px;
+  background: transparent;
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.scoreboard button {
+  border-color: #577564;
+  color: white;
+}
+
+.run-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+.reset {
+  margin-top: 12px;
+}
+
+.subscribers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.subscriber {
+  padding: 16px;
+  border: 1px solid #e6e9e7;
+  border-radius: 8px;
+}
+
+h2 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.subscriber-score {
+  margin: 16px 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+button:disabled {
+  color: #666;
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  .subscribers {
+    grid-template-columns: 1fr;
+  }
+}

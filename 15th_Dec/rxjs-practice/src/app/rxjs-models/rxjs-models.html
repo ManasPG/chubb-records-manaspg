@@ -1,0 +1,37 @@
+<!-- <h2>Notification System</h2>
+
+<button (click)="subscribeUser1()">Subscribe User 1</button>
+
+<button (click)="subscribeUser2()">Subscribe User 2</button>
+
+<br /><br />
+
+<button (click)="sendNotification()">Send Notification</button>
+
+<br /><br />
+
+<button (click)="unsubscribeUser1()">Unsubscribe User 1</button>
+
+<button (click)="unsubscribeUser2()">Unsubscribe User 2</button> -->
+
+
+<h2>BehaviorSubject Demo</h2>
+<button type="button" (click)="startObservable()">Run Demo</button>
+
+<h3>Subscriber 1</h3>
+<ul>
+  @for (value of subscriber1Values; track $index) {
+    <li>{{ value }}</li>
+  } @empty {
+    <li>No values yet.</li>
+  }
+</ul>
+
+<h3>Subscriber 2</h3>
+<ul>
+  @for (value of subscriber2Values; track $index) {
+    <li>{{ value }}</li>
+  } @empty {
+    <li>No values yet.</li>
+  }
+</ul>

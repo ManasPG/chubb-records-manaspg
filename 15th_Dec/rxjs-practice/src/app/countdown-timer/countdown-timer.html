@@ -1,0 +1,22 @@
+<main class="timer-card">
+  <h1>Countdown Timer</h1>
+
+  <div class="duration">
+    <label for="duration">Start countdown from (seconds)</label>
+    <input id="duration" type="number" min="1" step="1" [formControl]="duration"
+      [readOnly]="status === 'Running'" [attr.aria-invalid]="duration.invalid && (duration.touched || attemptedStart)"
+      aria-describedby="duration-error" />
+    @if (duration.invalid && (duration.touched || attemptedStart)) {
+      <p id="duration-error" class="error">Enter a positive whole number of seconds.</p>
+    }
+  </div>
+
+  <p class="time" role="timer" aria-label="Time remaining">{{ displayTime }}</p>
+  <p class="status" aria-live="polite">{{ status }}</p>
+
+  <div class="actions">
+    <button class="start" type="button" (click)="start()" [disabled]="status === 'Running'">Start Timer</button>
+    <button class="stop" type="button" (click)="stop()" [disabled]="status !== 'Running'">Stop Timer</button>
+    <button class="reset" type="button" (click)="reset()">Reset Timer</button>
+  </div>
+</main>

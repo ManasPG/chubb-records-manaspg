@@ -1,0 +1,119 @@
+:host {
+  display: block;
+  max-width: 800px;
+  margin: 20px auto;
+  padding: 0 16px;
+  font-family: Arial, sans-serif;
+  color: #171717;
+}
+
+.cart {
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid #e6e6e6;
+  border-radius: 16px;
+  background: white;
+}
+
+h1 {
+  margin: 4px 0 12px;
+  font-size: 22px;
+}
+
+.cart-count {
+  padding: 16px;
+  text-align: center;
+  background: #fcfcfc;
+}
+
+.cart-count p, .subscriber p {
+  margin: 0 0 10px;
+  color: #737373;
+  font-size: 14px;
+}
+
+.count {
+  margin-bottom: 12px;
+  font-size: 48px;
+  font-weight: bold;
+}
+
+.cart-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+
+button {
+  padding: 8px 16px;
+  border: 1px solid #dedede;
+  border-radius: 24px;
+  background: white;
+  color: #171717;
+  font: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  color: #999;
+  cursor: not-allowed;
+}
+
+.add {
+  border-color: #111;
+  background: #111;
+  color: white;
+}
+
+.subscribers {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 12px 0;
+}
+
+.subscriber {
+  padding: 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 7px;
+}
+
+.subscriber h2 {
+  margin: 4px 0 14px;
+  font-size: 16px;
+}
+
+.subscriber-value {
+  margin: 12px 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.subscriber button, .reset {
+  width: 100%;
+}
+
+.console {
+  min-height: 100px;
+  max-height: 240px;
+  overflow: auto;
+  box-sizing: border-box;
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #171717;
+  color: #ccc;
+  font-size: 14px;
+}
+
+.console p {
+  margin: 0 0 8px;
+}
+
+@media (max-width: 480px) {
+  .subscribers {
+    grid-template-columns: 1fr;
+  }
+}

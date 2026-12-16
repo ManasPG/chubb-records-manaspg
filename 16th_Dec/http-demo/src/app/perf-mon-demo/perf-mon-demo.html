@@ -1,0 +1,13 @@
+<main>
+  <h1>HTTP Performance Monitor</h1>
+  <p>Send a request and check the browser console for its method, URL, and execution time.</p>
+  <div class="actions">
+    <button type="button" (click)="getUsers()" [disabled]="busy()">Get Users</button>
+    <button type="button" (click)="getUser()" [disabled]="busy()">Get User 1</button>
+    <button type="button" (click)="createUser()" [disabled]="busy()">Create Demo User</button>
+  </div>
+  <p>JSONPlaceholder simulates creation; the demo user is not saved.</p>
+  @if (busy()) { <p role="status">Request in progress...</p> }
+  @if (message()) { <p role="status">{{ message() }}</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+</main>

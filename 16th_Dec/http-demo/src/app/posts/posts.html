@@ -1,0 +1,57 @@
+<main class="post-manager">
+  <h1>Post Management</h1>
+  <p>JSONPlaceholder simulates create, update and delete requests; changes are not saved on the server and will disappear when posts are reloaded.</p>
+
+  <section>
+    <h2>Find posts</h2>
+    <div class="actions">
+      <button type="button" (click)="loadPosts()" [disabled]="busy()">Load All Posts</button>
+      <label for="post-id">Post ID</label>
+      <input id="post-id" type="number" min="1" step="1" [formControl]="postId" />
+      <button type="button" (click)="findPost()" [disabled]="busy()">Find Post</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>{{ selectedPost() ? 'Edit Post ' + selectedPost()!.id : 'Create Post' }}</h2>
+    <form [formGroup]="postForm" (ngSubmit)="savePost()">
+      <label for="post-title">Title</label>
+      <input id="post-title" type="text" formControlName="title" />
+      @if (postForm.controls.title.touched && postForm.controls.title.invalid) {
+        <p class="error">Title is required.</p>
+      }
+      <label for="post-body">Body</label>
+      <textarea id="post-body" rows="4" formControlName="body"></textarea>
+      @if (postForm.controls.body.touched && postForm.controls.body.invalid) {
+        <p class="error">Body is required.</p>
+      }
+      <div class="actions">
+        <button type="submit" [disabled]="busy()">{{ selectedPost() ? 'Update Post' : 'Create Post' }}</button>
+        <button type="button" class="secondary" (click)="clearEditor()" [disabled]="busy()">Clear</button>
+        @if (selectedPost(); as post) {
+          <button type="button" class="danger" (click)="deletePost(post)" [disabled]="busy()">Delete Post</button>
+        }
+      </div>
+    </form>
+  </section>
+
+  @if (busy()) { <p role="status">Loading...</p> }
+  @if (message()) { <p class="success" role="status">{{ message() }}</p> }
+  @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
+
+  <section>
+    <h2>Posts</h2>
+    @for (post of posts(); track post.id) {
+      <article>
+        <h3>{{ post.id }}. {{ post.title }}</h3>
+        <p>{{ post.body }}</p>
+        <div class="actions">
+          <button type="button" class="secondary" (click)="editPost(post)" [disabled]="busy()">Edit</button>
+          <button type="button" class="danger" (click)="deletePost(post)" [disabled]="busy()">Delete</button>
+        </div>
+      </article>
+    } @empty {
+      <p>No posts loaded. Select Load All Posts to retrieve them.</p>
+    }
+  </section>
+</main>

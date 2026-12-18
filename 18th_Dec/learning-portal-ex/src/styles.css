@@ -1,0 +1,25 @@
+body {
+  margin: 16px;
+  color: #000;
+  background: #fff;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.course-table {
+  overflow-x: auto;
+}
+
+table,
+th,
+td {
+  border: 1px solid #999;
+}
+
+th,
+td {
+  padding: 7px;
+}
+
+.error {
+  color: #b00020;
+}

@@ -1,0 +1,10 @@
+.dashboard { padding: 30px 40px 50px; }
+h2 { font-size: 34px; margin: 0 0 16px; }
+.tabs { display: flex; gap: 12px; border-bottom: 1px solid #94a3b8; padding-bottom: 8px; margin-bottom: 22px; }
+a { color: #4338ca; }
+h3 { font-size: 24px; margin: 0 0 16px; }
+.filter { display: block; margin-bottom: 18px; }
+select { margin-left: 6px; padding: 5px 8px; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+th, td { border: 1px solid #94a3b8; padding: 12px; text-align: left; }
+th { font-size: 17px; }

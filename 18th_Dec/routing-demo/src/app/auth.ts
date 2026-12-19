@@ -1,26 +1,53 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable, tap } from 'rxjs';
+
+interface LoginResponse {
+  accessToken: string;
+  username: string;
+  firstName: string;
+}
 
 @Injectable({
   providedIn: 'root'
 })
 export class Auth {
+  private http = inject(HttpClient);
 
-  isLoggedIn = signal(false);
+  token = signal(localStorage.getItem('accessToken') ?? '');
+  role = signal(localStorage.getItem('role') ?? '');
+  isLoggedIn = computed(() => this.token() !== '');
 
-  login(username: string, password: string): boolean {
-
+  login(username: string, password: string): boolean | Observable<LoginResponse> {
     if (username === 'admin' && password === '1234') {
-
-      this.isLoggedIn.set(true);
-
+      localStorage.setItem('accessToken', 'local-admin-token');
+      localStorage.setItem('role', 'admin');
+      this.token.set('local-admin-token');
+      this.role.set('admin');
       return true;
     }
 
-    return false;
+    if (username === 'admin') {
+      return false;
+    }
+
+    return this.http.post<LoginResponse>(
+      'https://dummyjson.com/auth/login',
+      { username, password }
+    ).pipe(
+      tap(response => {
+        localStorage.setItem('accessToken', response.accessToken);
+        localStorage.setItem('role', 'user');
+        this.token.set(response.accessToken);
+        this.role.set('user');
+      })
+    );
   }
 
   logout() {
-    this.isLoggedIn.set(false);
+    localStorage.removeItem('accessToken');
+    localStorage.removeItem('role');
+    this.token.set('');
+    this.role.set('');
   }
-
 }

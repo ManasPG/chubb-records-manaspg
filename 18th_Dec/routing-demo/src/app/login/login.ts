@@ -1,5 +1,6 @@
 import { Component, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
+import { isObservable } from 'rxjs';
 import { Auth } from '../auth';
 
 @Component({
@@ -17,14 +18,16 @@ export class Login {
 
   login(username: string, password: string) {
 
-    if (this.auth.login(username, password)) {
-
+    const result = this.auth.login(username, password);
+    if (result === true) {
       this.router.navigate(['/payroll']);
-
-    } else {
-
+    } else if (result === false) {
       this.errorMessage.set('Invalid username or password');
-
+    } else if (isObservable(result)) {
+      result.subscribe({
+        next: () => this.router.navigate(['/payroll']),
+        error: () => this.errorMessage.set('Invalid username or password')
+      });
     }
 
   }

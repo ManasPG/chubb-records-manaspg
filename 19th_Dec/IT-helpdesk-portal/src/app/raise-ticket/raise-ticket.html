@@ -1,0 +1,17 @@
+<section class="raise">
+  <h2>Raise a Ticket</h2>
+  <label>Issue
+    <input [(ngModel)]="issue" name="issue" />
+  </label>
+  <label>Department
+    <input [(ngModel)]="department" name="department" />
+  </label>
+  <label>Priority
+    <select [(ngModel)]="priority" name="priority">
+      <option value="Low">Low</option>
+      <option value="Medium">Medium</option>
+      <option value="High">High</option>
+    </select>
+  </label>
+  <button type="button" (click)="submit()">Submit Ticket</button>
+</section>

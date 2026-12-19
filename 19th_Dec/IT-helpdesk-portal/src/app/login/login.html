@@ -1,0 +1,15 @@
+<section class="login-card">
+  <h2>IT Helpdesk Login</h2>
+  <label>Username
+    <input [(ngModel)]="username" name="username" placeholder="admin or user" />
+  </label>
+  <label>Password
+    <input [(ngModel)]="password" name="password" type="password" placeholder="Password" />
+  </label>
+  <button type="button" (click)="submit()">Login</button>
+  @if (error()) { <p class="error">{{ error() }}</p> }
+  <div class="demo">
+    <p><strong>Admin:</strong> admin / admin123</p>
+    <p><strong>User:</strong> user / user123</p>
+  </div>
+</section>

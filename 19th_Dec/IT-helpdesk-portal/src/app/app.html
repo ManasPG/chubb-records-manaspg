@@ -1,0 +1,24 @@
+@if (auth.isLoggedIn()) {
+  <header class="topbar">
+    <h1>IT Helpdesk Portal</h1>
+    <nav>
+      <a routerLink="/home">Home</a>
+      <a routerLink="/dashboard/tickets">Dashboard</a>
+      <a routerLink="/dashboard/summary">Summary</a>
+      @if (auth.currentUser()?.role === 'admin') {
+        <a routerLink="/admin">Admin</a>
+      } @else {
+        <a routerLink="/dashboard/raise">Raise Ticket</a>
+      }
+      <button type="button" (click)="logout()">Logout</button>
+    </nav>
+    <p class="session">
+      Logged in: {{ auth.currentUser()?.username }}
+      | Role: {{ auth.currentUser()?.role }}
+    </p>
+  </header>
+}
+
+<main>
+  <router-outlet />
+</main>

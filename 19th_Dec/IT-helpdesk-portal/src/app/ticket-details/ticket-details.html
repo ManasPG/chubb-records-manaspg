@@ -1,0 +1,16 @@
+<section class="detail">
+  @if (ticket; as item) {
+    <h2>Ticket #{{ item.id }}</h2>
+    <p><strong>Issue:</strong> {{ item.issue }}</p>
+    <p><strong>Department:</strong> {{ item.department }}</p>
+    <p><strong>Priority:</strong> {{ item.priority }}</p>
+    <p><strong>Status:</strong> {{ item.status }}</p>
+    <p><strong>Raised by:</strong> {{ item.raisedBy }}</p>
+    @if (auth.currentUser()?.role === 'admin' && item.status === 'Open') {
+      <button type="button" (click)="resolve()">Resolve Ticket</button>
+    }
+  } @else {
+    <h2>Ticket not found</h2>
+  }
+  <p><a routerLink="/dashboard/tickets">Back to Tickets</a></p>
+</section>

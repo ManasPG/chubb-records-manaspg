@@ -1,0 +1,8 @@
+<section class="product" aria-labelledby="product-title">
+  <h2 id="product-title">Product Discount</h2>
+  <p>Product price: ₹{{ price | number:'1.0-2' }}</p>
+  <button type="button" (click)="calculateFinalPrice()">Calculate Discount</button>
+  @if (finalPrice !== null) {
+    <p aria-live="polite">Final price: ₹{{ finalPrice | number:'1.0-2' }}</p>
+  }
+</section>

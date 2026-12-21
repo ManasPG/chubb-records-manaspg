@@ -1,0 +1,21 @@
+.product {
+  margin: 1rem;
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 1rem;
+}
+
+h2 {
+  margin: 0;
+  color: #777;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  background: #fff;
+  cursor: pointer;
+}

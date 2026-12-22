@@ -1,5 +1,17 @@
 ﻿class Employee
 {
+    public Employee()
+    {
+    }
+
+    public Employee(string name)
+    {
+        Name = name;
+    }
+
+    public int Id { get; set; }
+    public string Name { get; set; } = string.Empty;
+
     public virtual void Work()
     {
         Console.WriteLine("Employee is working");

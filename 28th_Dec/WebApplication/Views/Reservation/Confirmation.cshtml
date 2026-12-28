@@ -1,0 +1,24 @@
+﻿@{
+    ViewData["Title"] = "Reservation Confirmation";
+}
+
+<h1>Hotel Reservation</h1>
+
+<hr />
+
+<h2>Booking Details</h2>
+
+<p>
+    <strong>Confirmation Message:</strong>
+    @ViewBag.Message
+</p>
+
+<p>
+    <strong>Hotel Name:</strong>
+    @(ViewData["HotelName"] ?? "Not retained after redirect")
+</p>
+
+<p>
+    <strong>Room Type:</strong>
+    @(ViewBag.RoomType ?? "Not retained after redirect")
+</p>

@@ -1,0 +1,49 @@
+<div class="container">
+  <header class="page-header">
+    <div>
+      <h1>Product Catalog</h1>
+      <p>Explore our collection of products</p>
+    </div>
+
+    <a routerLink="/products/new" class="add-button"> + Add Product </a>
+  </header>
+
+  <!-- Loading -->
+  <div *ngIf="loading()" class="message">Loading products...</div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage()" class="error-message">
+    {{ errorMessage() }}
+    <button (click)="loadProducts()">Retry</button>
+  </div>
+
+  <!-- Product list -->
+  <div class="product-grid" *ngIf="!loading() && !errorMessage()">
+    <div class="product-card" *ngFor="let product of products()">
+      <img [src]="product.thumbnail" [alt]="product.title" class="product-image" />
+
+      <div class="product-info">
+        <span class="category">
+          {{ product.category }}
+        </span>
+
+        <h3>{{ product.title }}</h3>
+
+        <p class="price">${{ product.price }}</p>
+
+        <p class="stock">Stock: {{ product.stock }}</p>
+
+        <a [routerLink]="['/products', product.id]" class="details-button"> View Details </a>
+
+        <a [routerLink]="['/products/edit', product.id]" class="edit-button"> Edit Product </a>
+
+        <button class="delete-button" (click)="deleteProduct(product.id)">Delete Product</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Empty state -->
+  <div *ngIf="!loading() && !errorMessage() && products().length === 0" class="message">
+    No products found.
+  </div>
+</div>

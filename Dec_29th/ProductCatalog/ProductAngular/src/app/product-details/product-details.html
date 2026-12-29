@@ -1,0 +1,57 @@
+
+<div class="details-container">
+
+  <a routerLink="/products" class="back-button">
+    ← Back to Products
+  </a>
+
+  <!-- Loading -->
+  <div *ngIf="loading()" class="message">
+    Loading product details...
+  </div>
+
+  <!-- Error -->
+  <div *ngIf="errorMessage()" class="error-message">
+    {{ errorMessage() }}
+  </div>
+
+  <!-- Product Details -->
+  <div *ngIf="!loading() && product() as item"
+       class="details-card">
+
+    <div class="image-section">
+      <img
+        [src]="item.thumbnail"
+        [alt]="item.title"
+      />
+    </div>
+
+    <div class="information-section">
+
+      <span class="category">
+        {{ item.category }}
+      </span>
+
+      <h1>{{ item.title }}</h1>
+
+      <p class="description">
+        {{ item.description }}
+      </p>
+
+      <h2 class="price">
+        ${{ item.price }}
+      </h2>
+
+      <p class="stock">
+        Available Stock: {{ item.stock }}
+      </p>
+
+      <p class="product-id">
+        Product ID: {{ item.id }}
+      </p>
+
+    </div>
+
+  </div>
+
+</div>

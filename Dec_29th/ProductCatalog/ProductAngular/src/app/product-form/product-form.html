@@ -1,0 +1,135 @@
+
+<div class="form-container">
+
+  <a routerLink="/products" class="back-button">
+    ← Back to Products
+  </a>
+
+  <div class="form-card">
+
+    <h1>{{ isEditMode ? 'Edit Product' : 'Add New Product' }}</h1>
+
+    <p class="subtitle">
+      {{ isEditMode ? 'Update product information' : 'Enter product information' }}
+    </p>
+
+    <div *ngIf="loading()" class="message">
+      Please wait...
+    </div>
+
+    <div *ngIf="errorMessage()" class="error-message">
+      {{ errorMessage() }}
+    </div>
+
+    <form
+      *ngIf="!loading() || isEditMode"
+      [formGroup]="productForm"
+      (ngSubmit)="onSubmit()"
+    >
+
+      <!-- Title -->
+      <div class="form-group">
+        <label>Product Title</label>
+
+        <input
+          type="text"
+          formControlName="title"
+          placeholder="Enter product title"
+        />
+
+        <small *ngIf="productForm.get('title')?.touched && productForm.get('title')?.invalid">
+          Product title is required.
+        </small>
+      </div>
+
+      <!-- Description -->
+      <div class="form-group">
+        <label>Description</label>
+
+        <textarea
+          formControlName="description"
+          placeholder="Enter product description"
+          rows="4"
+        ></textarea>
+
+        <small *ngIf="productForm.get('description')?.touched && productForm.get('description')?.invalid">
+          Description is required.
+        </small>
+      </div>
+
+      <!-- Category -->
+      <div class="form-group">
+        <label>Category</label>
+
+        <input
+          type="text"
+          formControlName="category"
+          placeholder="e.g. smartphones"
+        />
+
+        <small *ngIf="productForm.get('category')?.touched && productForm.get('category')?.invalid">
+          Category is required.
+        </small>
+      </div>
+
+      <!-- Price -->
+      <div class="form-group">
+        <label>Price</label>
+
+        <input
+          type="number"
+          formControlName="price"
+          min="0.01"
+          step="0.01"
+        />
+
+        <small *ngIf="productForm.get('price')?.touched && productForm.get('price')?.invalid">
+          Price must be greater than 0.
+        </small>
+      </div>
+
+      <!-- Stock -->
+      <div class="form-group">
+        <label>Stock</label>
+
+        <input
+          type="number"
+          formControlName="stock"
+          min="0"
+          step="1"
+        />
+
+        <small *ngIf="productForm.get('stock')?.touched && productForm.get('stock')?.invalid">
+          Stock cannot be negative.
+        </small>
+      </div>
+
+      <!-- Thumbnail -->
+      <div class="form-group">
+        <label>Image URL</label>
+
+        <input
+          type="url"
+          formControlName="thumbnail"
+          placeholder="https://example.com/image.png"
+        />
+
+        <small *ngIf="productForm.get('thumbnail')?.touched && productForm.get('thumbnail')?.invalid">
+          Enter a valid HTTP or HTTPS image URL.
+        </small>
+      </div>
+
+      <!-- Submit -->
+      <button
+        type="submit"
+        class="submit-button"
+        [disabled]="loading()"
+      >
+        {{ loading() ? 'Saving...' : (isEditMode ? 'Update Product' : 'Add Product') }}
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

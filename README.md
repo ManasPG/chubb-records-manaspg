@@ -10,13 +10,13 @@ A running record of the assignments, SQL scripts, and practice code completed du
 
 ```
 chubb-records-manaspg/
-├── 7th_Dec/
-├── 8th_Dec/
+├── Dec_07th/
+├── Dec_08th/
 ├── ...        
 └── README.md
 ```
 
-New folders are added per training day (e.g. `8th_Dec/`, `9th_Dec/`, ...).
+New folders are added per training day (e.g. `Dec_09th/`, `Dec_10th/`, ...).
 
 
 
